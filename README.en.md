@@ -51,7 +51,13 @@ No single step is hard. There are just many of them, across many pages, and thin
 | Stalled work | "What's stuck" | Finds items not updated for N days | Tested |
 | Weekly report | "Write this week's report" | Pulls what changed this week, groups by state, counts bugs | Tested |
 | Stats | "How many bugs this month, how many closed" | Queries, fetches all pages, counts locally | Tested |
+| Overdue | "What's overdue for me" | Lists overdue to-dos with node and schedule | Tested |
+| Change history | "Who moved this bug to awaiting verification, and when" | Reads operation records: every state, node, and field change | Tested |
+| Workload | "Am I fully booked next week" | Reads a person's schedule or one item's per-node schedule and estimates | Tested |
+| Relations | "Which bugs are linked to this requirement" | Reads relation definitions, then lists linked items | Tested |
 | Mention | "Tell QA on this item it's ready to test" | Posts a comment mentioning that member | Tested |
+| Subtasks | "Split the dev node into three subtasks" | Creates, completes, or rolls back subtasks under a node | Supported |
+| Saved view | "Save these requirements as a view for the team" | Creates a fixed view | Supported |
 
 ## By role
 
@@ -60,7 +66,7 @@ No single step is hard. There are just many of them, across many pages, and thin
 | PM | Create requirements, attach PRDs, pass gates, close out the workflow at sign-off |
 | Engineer | Attach designs, estimate, move dev nodes, fix bugs with a fix note |
 | QA | Attach test cases, list bugs awaiting verification, file bugs |
-| Lead | Find stalled work, run counts, write weekly reports |
+| Lead | Find stalled and overdue work, read dashboard charts, check workload, trace changes, write weekly reports |
 
 ## What it cannot do
 
@@ -68,6 +74,7 @@ These come from platform permissions as measured in one space. Other spaces may 
 
 - Editing description, priority, or the overall schedule after creation returns `ErrEditFieldNoPermission`. The agent posts a comment instead, or asks you to edit in the page.
 - Logging actual hours returns success but has no effect. It has to be done in the page.
+- Resource library and WBS plans only work in IPD spaces; deliverables only work on deliverable-type items.
 - Whether the page displays correctly. The agent can only confirm the API write and read-back.
 
 ## Rules the agent follows

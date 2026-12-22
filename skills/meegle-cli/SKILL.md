@@ -80,9 +80,12 @@ MQL 的易错写法见 [references/mql.md](references/mql.md)。
 | 点掉流程 / 已上线 | 循环：`get-node` 取 `doing` 节点 → 逐个 `confirm` → 直到没有 `doing` | [workflow.md](references/workflow.md) |
 | 缺陷改完了 | `list-state-transitions` 拿 transition id → `transition-state` → 回读状态 | [workflow.md](references/workflow.md) |
 | 看我的工作 | 跑 `scripts/meegle-board.mjs`，或按第 3 节自己翻页取全 | 见第 7 节 |
-| 写周报 | 按用户给的格式；没有格式时，按状态分组、每条一行、缺陷合并计数 | — |
+| 写周报 | 用 `mywork todo --action done` 的完成时间、`list-op-records` 的状态变更取本周数据，再按用户给的格式写 | [capabilities.md](references/capabilities.md) |
+| 统计 / 排期 / 关联 / 子任务 | MQL 不支持聚合，优先读团队已有的图表；排期看 `workhour list-schedule` | [capabilities.md](references/capabilities.md) |
 
 节点流和状态流的命令不能混用。`workitem get` 返回的 `work_item_mod` 会告诉你是哪一种。
+
+`--auto-paginate` 对 `mywork todo` 和 `workitem query` 实测不生效（只返回第 1 页），这两个命令要按第 3 节手动翻页。
 
 ## 7. 随附脚本
 
