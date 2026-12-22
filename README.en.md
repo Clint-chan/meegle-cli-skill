@@ -106,6 +106,17 @@ git clone https://github.com/Clint-chan/meegle-cli-skill.git
 cp -r meegle-cli-skill/skills/meegle-cli ~/.agents/skills/
 ```
 
+## Personal defaults, and moving to another agent
+
+This repository intentionally contains no project key, people, team names, or field keys, so a clone is clean anywhere. Your fixed values live in a **gitignored** file next to `SKILL.md`:
+
+```bash
+cd ~/.agents/skills/meegle-cli
+cp LOCAL.example.md LOCAL.md    # fill in space, user keys, roles, field keys, node order, report style
+```
+
+With `LOCAL.md` present the agent uses those defaults instead of asking; without it everything is discovered at runtime. See [references/personalize.md](skills/meegle-cli/references/personalize.md) for how to obtain each value and how to install this skill into harnesses that only support `AGENTS.md` / `CLAUDE.md`, or have no filesystem access.
+
 ## Board script
 
 Export a personal board without the agent:

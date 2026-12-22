@@ -12,6 +12,10 @@ description: |
 
 ## 1. 每次会话先做
 
+**先看本技能目录下有没有 `LOCAL.md`**。有就先读它：里面是本机的空间、人员、字段 key、节点顺序、汇报口径等默认值。用户没主动说的，用 `LOCAL.md` 的值，不要反问；用户明确说了的，以用户为准。没有 `LOCAL.md` 就按下面现场探测。
+
+怎么建 `LOCAL.md` 见 [references/personalize.md](references/personalize.md)。
+
 ```bash
 meegle auth status --format json   # 要 authenticated=true；记下 host
 ```

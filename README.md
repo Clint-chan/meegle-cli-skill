@@ -108,6 +108,34 @@ cp -r meegle-cli-skill/skills/meegle-cli ~/.agents/skills/
 
 装好后直接在 Agent 里用自然语言提要求即可。
 
+## 个人默认值：换 Agent 时怎么带上
+
+本仓库刻意不含任何空间、人名、团队名、字段 key，所以你 clone 到哪台机器都是干净的。
+你自己的固定值放在一个**被 gitignore 的文件**里：
+
+```
+skills/meegle-cli/
+├── SKILL.md            # 公开，通用规则
+├── LOCAL.md            # 你的私有值，不进仓库
+├── LOCAL.example.md    # 公开模板，照着填
+└── references/ ...
+```
+
+第一次用：
+
+```bash
+cd ~/.agents/skills/meegle-cli
+cp LOCAL.example.md LOCAL.md
+# 填空间、自己的 user_key、常用人名、默认角色、字段 key、节点顺序、汇报口径
+```
+
+有 `LOCAL.md` 时，Agent 直接套用里面的默认值，不再反问空间和人员；没有时全部现场探测。
+每一项怎么查、以及换到 Claude Code / Cursor / Codex / 无文件系统的对话界面时分别怎么装，
+见 [references/personalize.md](skills/meegle-cli/references/personalize.md)。
+
+因为它不在仓库里，记得单独备份（放一个私有仓库最省事）。
+
+
 ## 看板脚本
 
 不经过 Agent，也可以直接导出个人看板：
@@ -147,6 +175,7 @@ skills/meegle-cli/
 │   ├── mql.md                   # 查询语法的易错点
 │   ├── commands.md              # 参数传递、输出控制、程序化调用
 │   ├── capabilities.md          # 扩展能力：已办、操作记录、图表、排期、关联、子任务、视图
+│   ├── personalize.md           # 个人默认值与跨 harness 迁移
 │   └── troubleshooting.md       # 报错和对应处理
 └── scripts/meegle-board.mjs     # 个人看板导出
 ```

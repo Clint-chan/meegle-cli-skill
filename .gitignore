@@ -4,3 +4,7 @@ node_modules/
 .venv/
 dist/
 coverage/
+
+# 个人默认值：本机私有，绝不入库
+LOCAL.md
+**/LOCAL.md
