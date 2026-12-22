@@ -40,7 +40,7 @@ skill 安装就是这种形态）。
 **方式 A：Agent skills 目录（Claude Code / Cursor / Codex / DSH 等通用）**
 
 ```bash
-git clone https://github.com/<you>/meegle-cli-skill.git
+git clone https://github.com/Clint-chan/meegle-cli-skill.git
 cp -r meegle-cli-skill/skills/meegle-cli ~/.agents/skills/
 # Windows: xcopy /E /I meegle-cli-skill\skills\meegle-cli %USERPROFILE%\.agents\skills\meegle-cli
 ```

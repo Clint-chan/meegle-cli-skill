@@ -32,7 +32,7 @@ can pick it up.
 ## Install
 
 ```bash
-git clone https://github.com/<you>/meegle-cli-skill.git
+git clone https://github.com/Clint-chan/meegle-cli-skill.git
 cp -r meegle-cli-skill/skills/meegle-cli ~/.agents/skills/
 ```
 
