@@ -41,7 +41,7 @@ meegle workitem update --work-item-id <id> --project-key <pk> \
                    {"op":"remove","role_key":"leader","user_keys":["<user_key_old>"]}]'
 ```
 
-- `role_key` 来自 `meta-roles`；系统角色常见 `pm` / `leader` / `rd_owner` / `qa` / `operator` / `reporter`。
+- `role_key` 来自 `meta-roles`。各空间的角色 key 不同，不要套用别的空间的值。
 - 想**控制角色内顺序**：先 `remove` 再 `add`，`user_keys` 里的顺序就是展示顺序。
 - 一次可传多个 op，顺序执行。
 
@@ -51,19 +51,20 @@ meegle workitem update --work-item-id <id> --project-key <pk> \
 |---|---|---|
 | 节点估分 | `workflow update-node --node-schedule '{...,"points":N}'` | ✅ 可写 |
 | 节点排期 | 同上 `estimate_start_date` / `estimate_end_date`（毫秒） | ✅ 可写；平台按小时取整 |
-| 工作项总排期 | `workitem update --fields '[{"field_key":"schedule","field_value":"[startMs,endMs]"}]'` | ⚠️ 常报 `无权编辑"排期"` |
-| 实际工时 | `actual_work_time` | ❌ 假成功（返回 success、回读 null），只能页面登记 |
+| 工作项总排期 | `workitem update --fields '[{"field_key":"schedule","field_value":"[startMs,endMs]"}]'` | ⚠️ 可能报 `无权编辑"排期"` |
+| 实际工时 | `actual_work_time` | ❌ 实测返回 success 但回读为 null，只能在页面登记 |
 
-**估分口径**：多数空间把 `points` 当**人天**（界面上「估分 8」显示为「8 人天」）。
-单人一个「方案→测试」的合理量级：方案 1 / 开发 3~5 / QA用例 1~3 / QA测试 1~3。
-上生产前先看同空间在跑工作项的既有填法，跟着走，别按故事点的直觉给 8、13。
+**估分口径**：`points` 的单位由空间配置决定（有的空间显示为「人天」）。填之前先用
+`workflow get-node` 看同空间几条在跑工作项的既有估分，按同样的口径填；口径不明就问用户。
 
-## 字段读写权限（实测口径）
+## 字段读写权限
 
-| 字段 | 可写 |
+下表来自一个空间的实测。权限取决于空间配置和账号角色，换空间可能不同。把它当成"可能失败"的提示，以实际返回为准：
+
+| 字段 | 实测结果 |
 |---|---|
 | 节点估分 / 节点排期 / 角色 / 附件字段 / 评论 | ✅ |
-| 需求描述 `description`、优先级 `priority`、工作项总排期 `schedule` | ❌ 常见 `ErrEditFieldNoPermission`，只有创建时可写 |
-| 实际工时 `actual_work_time` | ❌ |
+| 需求描述 `description`、优先级 `priority`、工作项总排期 `schedule` | ❌ `ErrEditFieldNoPermission`，创建时可以写入 |
+| 实际工时 `actual_work_time` | ❌ 静默丢弃 |
 
 遇到 `ErrEditFieldNoPermission` **不要换写法重试**：改用评论补充内容，或提示用户在页面修改。

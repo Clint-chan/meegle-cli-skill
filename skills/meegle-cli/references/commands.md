@@ -59,11 +59,19 @@ Windows/PowerShell 里含中文、反引号、单引号的 MQL 建议**先写文
 
 ## 跨平台调用注意
 
-宿主进程如果是 Electron（如 DSH Desktop），**不要**直接 spawn `process.execPath` 跑 CLI 的 `.js`——
-Electron 会把脚本当应用入口，弹出黑窗口。做法：
+`@lark-project/meegle` 包里的 `bin/meegle.js` 只是启动器：它检查更新，然后 spawn 同目录下的原生二进制
+`bin/meegle-<platform>-<arch>[.exe]`。
 
-1. 优先找真正的 `node`（PATH → 系统安装目录），`node <包内 bin/meegle.js> <args>`；
-2. 找不到才用 Electron 可执行文件 + `ELECTRON_RUN_AS_NODE=1` + `windowsHide: true`；
-3. 再兜底 `cmd.exe /c`（Windows）或直接执行 shim（POSIX）。
+宿主进程如果是 Electron（如 DSH Desktop），`process.execPath` 指向的是 GUI 可执行文件。用它跑
+`meegle.js` 会把脚本当应用入口，弹出窗口。程序化调用时：
 
-同时给子进程关掉 `MEEGLE_NO_UPDATE_CHECK`、`MEEGLE_TELEMETRY`、`MEEGLE_AI_HANDOFF`，避免后台进程。
+1. 直接 spawn 原生二进制，加 `windowsHide: true`。这样不经过 node，也就不会碰到 Electron 的问题；
+2. 找不到二进制时，再用 PATH 上的 `meegle` shim。
+
+给子进程设置这些环境变量，避免交互和额外的网络请求：
+
+| 变量 | 值 | 作用 |
+|---|---|---|
+| `MEEGLE_NO_UPDATE_CHECK` | `1` | 关闭启动时的更新检查（非 TTY 下本来也会跳过） |
+| `MEEGLE_TELEMETRY` | `disabled` | 关闭 CLI 遥测 |
+| `MEEGLE_AI_HANDOFF` | `disabled` | 本地禁用 AI 助手接力 |

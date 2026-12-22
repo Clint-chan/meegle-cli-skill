@@ -3,11 +3,11 @@
 | 报错片段 | 含义 | 动作 |
 |---|---|---|
 | `attr label not found` / `attribute not found` | 字段 key 或角色名在该空间/类型不存在 | 重新 `meta-fields` / `meta-roles`，用返回里的真实 key 与 role_name |
-| `available roles: '__创建人', '__处理人'` | 用了想当然的角色名 | 用返回里的名字（issue 只有 创建人/处理人） |
+| `available roles: '__创建人', '__处理人'` | 用了想当然的角色名 | 只用报错里列出的角色名 |
 | `Internal % and _ characters must be escaped` | MQL `LIKE` 模式内部有 `%`/`_` | 一个模式只留首尾 `%`；多个关键词拆成多个 `OR LIKE` |
 | `semantic error … participate_persons()` | 函数位置不对 | `participate_persons()` 只能作 `get_node_attribute()` 第二参；全量参与人用 `all_participate_persons()` |
 | `ErrRoleRequired：角色X必填` | 节点流转需要角色在位 | 先 `role-operate` 补角色，再重试流转 |
-| `ErrEditFieldNoPermission：无权编辑"X"` | 字段不可写（描述/优先级/总排期常见） | 改用评论或页面手填，**别重试** |
+| `ErrEditFieldNoPermission：无权编辑"X"` | 当前空间或账号不允许 API 改该字段 | 改用评论或页面手填，**别重试** |
 | `need STRING type, but got: LIST` | `field_value` 直接传了数组 | 先 `JSON.stringify` |
 | `cannot unmarshal array into Go value of type pkg.requiredFile` | 文件数组多包了一层 | 用单层 `[{...}]` |
 | `arguments.fields[0] must be object, got array` | `fields` 被包成二维 | `[{field_key,field_value}, …]` |
@@ -15,6 +15,7 @@
 | `projectKey is empty` | `workitem get` 没带 `--project-key` | 补上项目 key |
 | `unclosed quote` / MQL 语法错误 | 引用被 shell 吃掉或引号不配对 | 先写文件再 `--input-file`，或改单引号字符串 |
 | 命令成功但结果为空 | 被终止/归档机制过滤，或条件过窄 | 放宽条件；查已终止需 `--features '{"FindAborted":"true"}'` |
+| 结果正好 50 条 | 被单页上限截断 | 看 `list[0].count`，用 `session_id` 翻页 |
 | `Work-hour registration is not enabled` | 该类型未开工时登记 | 直接告知用户平台限制 |
 | `ErrApiNotFound` / `not entitled` | 该空间未开通对应能力（WBS、AI handoff 等） | 查 `meta-types` 的开关字段；不可用就换方案 |
 | 上传成功但回读为空 | 没写进字段，只上传了 | 走「写字段 + 回读验收」三步 |

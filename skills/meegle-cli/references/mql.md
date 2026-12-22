@@ -8,8 +8,9 @@ SELECT 字段列表 FROM `<project_key>`.<类型> [WHERE 条件] [ORDER BY 字�
 
 - 字段、表名用**反引号**；字符串值用**单引号**（中文也一样）。
 - `FROM` 必须两段完整：`` `<pk>`.`story` ``。
-- 单次最多 50 条；`LIMIT` 只截断不翻页。
-- **禁止** `SELECT *`、聚合函数、`GROUP BY`、正则。
+- 单次最多 50 条；`LIMIT` 只截断不翻页。`list[0].count` 是命中总数，超过 50 就要翻页（见 SKILL.md 第 3 节）。
+- 不支持 `SELECT *`、字段之间比较、多表 `FROM`。
+- 聚合语法受限：`count(...)`、`COUNT(*)` 实测报语义或语法错误。要统计就拉明细后在本地计数。
 
 ## 常用条件
 
@@ -21,7 +22,11 @@ array_contains(participate_persons(), ...)                        -- ❌ 只能�
 
 -- 状态/优先级用 options 的 label 或 <id:option_id>
 `work_item_status` != '<已关闭 label>'
+`work_item_status` NOT IN ('<终态1 label>','<终态2 label>')
 `priority` = 'P0'
+
+-- 节点流工作项"未完成"：还有进行中的节点
+in_progress_nodes_name() is not null
 
 -- 时间
 RELATIVE_DATETIME_LT(`<日期字段>`, 'today')
